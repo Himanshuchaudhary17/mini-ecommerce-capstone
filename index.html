@@ -47,8 +47,12 @@
 
     <aside id="cart-panel" class="cart-panel" aria-label="Shopping cart and checkout">
       <h2>Your Cart</h2>
-      <ul id="cart-items" class="cart-items"></ul>
-      <p class="cart-total">Total: $<span id="cart-total">0.00</span></p>
+      <ul id="cart-items" class="cart-items" aria-label="Items in shopping cart"></ul>
+      
+      <p class="cart-total" role="status" aria-live="polite"
+          aria-atomic="true">
+        Total: $<span id="cart-total">0.00</span>
+      </p>
 
       <form id="checkout-form" class="checkout-form" novalidate>
         <h3>Checkout</h3>
@@ -73,6 +77,8 @@
     <p>Capstone Reference Build &mdash; Web Development I</p>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=6git add index.html script.js styles.css
+  git commit -m "Add retry functionality for failed product loading"
+  git push origin main"></script>
 </body>
 </html>
