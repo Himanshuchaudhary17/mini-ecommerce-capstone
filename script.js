@@ -174,6 +174,7 @@ const cart = {
 /* ---- DOM references ----------------------------------------------------- */
 const productGrid = document.querySelector("#product-grid");
 const statusMessage = document.querySelector("#status-message");
+const retryButton = document.querySelector("#retry-btn");
 const categoryFilter = document.querySelector("#category-filter");
 const sortSelect = document.querySelector("#sort-select");
 const cartItemsEl = document.querySelector("#cart-items");
@@ -187,6 +188,8 @@ const checkoutMessage = document.querySelector("#checkout-message");
    ========================================================================= */
 async function loadProducts() {
   console.count("Product API fetch");
+  
+  
   // Step 1: tell the visitor something is happening, and clear old content.
   statusMessage.textContent = "Loading products…";
   productGrid.innerHTML = "";
@@ -229,6 +232,7 @@ async function loadProducts() {
 
     populateCategoryFilter(products);
     statusMessage.textContent = "";
+    retryButton.hidden = true;
     renderProducts(getVisibleProducts());
   } catch (error) {
     // This runs if the fetch failed outright, OR if we threw the error
@@ -237,6 +241,7 @@ async function loadProducts() {
     console.error("loadProducts failed:", error);
     statusMessage.textContent =
       "Couldn't load products right now. Please check your connection and try again.";
+      retryButton.hidden = false;
   }
 }
 
@@ -473,5 +478,6 @@ checkoutForm.addEventListener("submit", (event) => {
 
 
 /* ---- Kick things off ----------------------------------------------------- */
+retryButton.addEventListener("click", loadProducts);
 loadProducts();
 cart.render(); // shows "Your cart is empty" immediately, before anything is added
