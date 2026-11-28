@@ -287,3 +287,34 @@ grind silently.
 - **Adding the same product twice creates two rows.** This means find()
   isn't matching correctly — double check you're comparing i.id to
   product.id, not comparing the whole object.
+
+
+## Graduate Extension — Efficient Rendering
+
+This project separates product loading, product grid rendering, and shopping cart updates.
+
+### How It Works
+
+- `loadProducts()` fetches product data from DummyJSON.
+- `renderProducts()` displays the product catalog.
+- `renderCartSummary()` updates the cart items, quantities, and total.
+- Adding, decreasing, or removing products updates the cart without fetching the product catalog again.
+
+### Performance Testing
+
+I added `console.count()` to `loadProducts()` and `renderProducts()` to monitor how often they run.
+
+On a fresh page load, the console displays:
+
+Product API fetch: 1
+Product grid render: 1
+
+I tested adding multiple products, decreasing quantities, and removing items. Neither counter increased during these cart operations.
+
+### Why This Matters
+
+Separating product rendering from cart updates improves performance because the application does not rebuild the product grid whenever the shopping cart changes.
+
+This becomes especially important for larger e-commerce websites with hundreds or thousands of products.
+
+The Retry Loading Products button can intentionally trigger another API request after a network failure.
