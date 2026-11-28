@@ -318,3 +318,42 @@ Separating product rendering from cart updates improves performance because the 
 This becomes especially important for larger e-commerce websites with hundreds or thousands of products.
 
 The Retry Loading Products button can intentionally trigger another API request after a network failure.
+
+
+## Final Project — Mini E-Commerce Storefront
+
+**Student:** Himanshu Chaudhary  
+**Course:** Web Development I  
+**Project:** Final Capstone — Mini E-Commerce Storefront
+
+### Live Website
+
+https://himanshuchaudhary17.github.io/mini-ecommerce-capstone/
+
+### GitHub Repository
+
+https://github.com/Himanshuchaudhary17/mini-ecommerce-capstone
+
+### Features
+
+- Live product catalog fetched from DummyJSON
+- Category filtering and price sorting
+- Sale prices and out-of-stock product badges
+- Add to Cart, decrease quantity, and remove item
+- Automatic cart quantity and total calculations
+- Checkout form with validation and order confirmation
+- Responsive desktop and mobile layouts
+- User-friendly API error handling and retry button
+- Graduate extension with independent product and cart rendering
+
+### Testing Summary
+
+Tested the storefront locally using a Python HTTP server and in Chrome DevTools.
+
+Verified product loading, cart quantity calculations, checkout validation, successful order confirmation, API failure recovery, and mobile responsiveness.
+
+The graduate extension was verified using console counters to demonstrate that cart changes do not trigger additional product API requests or product-grid renders.
+
+### Deployment
+
+The project is published using GitHub Pages from the main branch.
